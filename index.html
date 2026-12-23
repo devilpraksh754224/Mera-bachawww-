@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Suhana — The Vault & Scrapbook</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display, Caveat, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090d',
+            velvet: '#111118',
+            gold: '#d4af37',
+            champagne: '#f3e5ab',
+            rosegold: '#e8a598',
+            crimson: '#7a1f32',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #09090d;
+      --gold: #d4af37;
+      --rosegold: #e8a598;
+      --champagne: #f3e5ab;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #f4efe8;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient Starfield & Bokeh Background */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass {
+      background: rgba(20, 18, 26, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(232, 165, 152, 0.18);
+    }
+
+    /* Shimmer Gold Gradient Text */
+    .text-shimmer {
+      background: linear-gradient(120deg, #f3e5ab 0%, #d4af37 30%, #e8a598 55%, #f3e5ab 80%, #d4af37 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 220% center;
+      }
+    }
+
+    /* Vault Lock Overlay Transitions */
+    #vault-screen {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+
+    #vault-screen.vault-unlocked {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Rotary Halo Ring around Vault */
+    .rotary-ring {
+      animation: spinSlow 28s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Shake Animation on Wrong PIN */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    /* Keypad Tactile Button */
+    .key-btn {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      transition: all 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .key-btn:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: rgba(212, 175, 55, 0.65);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.2);
+    }
+    .key-btn:active {
+      transform: scale(0.93);
+      background: rgba(232, 165, 152, 0.25);
+    }
+
+    /* Polaroid Frame Styling */
+    .polaroid {
+      background: linear-gradient(165deg, #fbf7f0 0%, #f1e9dc 100%);
+      color: #2b2420;
+      padding: 12px 12px 46px 12px;
+      border-radius: 4px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, z-index 0.1s;
+      position: relative;
+      cursor: pointer;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.035) !important;
+      box-shadow: 0 28px 60px rgba(212, 175, 55, 0.2), 0 12px 24px rgba(0, 0, 0, 0.65);
+      z-index: 20;
+    }
+
+    /* Masking Tape Accent */
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 84px;
+      height: 24px;
+      background: rgba(243, 229, 171, 0.42);
+      border-left: 1px dashed rgba(255, 255, 255, 0.35);
+      border-right: 1px dashed rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+    }
+
+    /* Wax Seal Envelope */
+    .envelope-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(32, 26, 36, 0.9), rgba(18, 15, 24, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 18px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .envelope-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(232, 165, 152, 0.65);
+      box-shadow: 0 20px 50px rgba(212, 175, 55, 0.16);
+    }
+
+    .wax-seal {
+      background: radial-gradient(circle at 35% 30%, #b5324c 0%, #7a1f32 55%, #4a0f1d 100%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 200, 200, 0.25), inset 0 -3px 6px rgba(0, 0, 0, 0.4);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .envelope-card:hover .wax-seal {
+      transform: scale(1.08) rotate(-5deg);
+      filter: brightness(1.1);
+    }
+
+    /* Birthday Cake Candle Flame */
+    .flame {
+      width: 14px;
+      height: 24px;
+      background: radial-gradient(ellipse at 50% 75%, #fff8d6 0%, #ffcf56 45%, #ff6b2b 85%, transparent 100%);
+      border-radius: 50% 50% 40% 40% / 65% 65% 35% 35%;
+      box-shadow: 0 0 18px rgba(255, 190, 80, 0.9), 0 0 36px rgba(255, 140, 40, 0.55);
+      animation: flicker 1.6s ease-in-out infinite alternate;
+      transform-origin: bottom center;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .flame.out {
+      opacity: 0;
+      transform: scale(0.2) translateY(-8px);
+      pointer-events: none;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.96; }
+      50% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+      100% { transform: scale(0.95, 1.07) rotate(-1deg); opacity: 0.92; }
+    }
+
+    /* Equalizer Bars for Music Player */
+    .eq-bar {
+      width: 3px;
+      background: linear-gradient(to top, #d4af37, #e8a598);
+      border-radius: 99px;
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+    .playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+    .playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
+    .playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.3s; }
+    .playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s ease-in-out infinite 0.1s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 5px; }
+      50% { height: 18px; }
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Subtle Float Animation */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-soft {
+      animation: floatSoft 6s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.6);
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(5, 5, 9, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* 3-Page Transition Views */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .page-view.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Vault Mode Tabs */
+    .vault-tab {
+      transition: all 0.25s ease;
+    }
+    .vault-tab.active {
+      background: linear-gradient(120deg, rgba(212, 175, 55, 0.25), rgba(232, 165, 152, 0.2));
+      border-color: rgba(212, 175, 55, 0.7);
+      color: #f3e5ab;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.15);
+    }
+
+    /* 3x3 Heart Swap Puzzle Tile */
+    .puzzle-tile {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .puzzle-tile:hover {
+      transform: scale(1.04);
+      border-color: rgba(243, 229, 171, 0.8);
+      z-index: 2;
+    }
+    .puzzle-tile.selected {
+      transform: scale(0.95);
+      border-color: #f3e5ab;
+      box-shadow: 0 0 0 2px #d4af37, 0 0 20px rgba(212, 175, 55, 0.55);
+    }
+  </style>
+</head>
+<body class="selection:bg-gold/30 selection:text-champagne">
+
+  <!-- Ambient Golden Dust & Stars Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Celebratory Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ========================================================= -->
+  <!-- 1. INTERACTIVE SECRET VAULT LOCK (PUZZLE & PASSCODE)      -->
+  <!-- ========================================================= -->
+  <section id="vault-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/95 overflow-y-auto">
+    <!-- Decorative Radial Glows -->
+    <div class="absolute w-[34rem] h-[34rem] rounded-full bg-gold/10 blur-[120px] -top-24 -left-24 pointer-events-none"></div>
+    <div class="absolute w-[30rem] h-[30rem] rounded-full bg-rosegold/10 blur-[120px] -bottom-24 -right-24 pointer-events-none"></div>
+
+    <!-- Rotating Luxury Ring behind Vault Card -->
+    <div class="absolute w-[23rem] h-[23rem] sm:w-[29rem] sm:h-[29rem] rounded-full border border-gold/15 border-dashed rotary-ring pointer-events-none"></div>
+
+    <div id="vault-card" class="glass relative w-full max-w-md rounded-3xl p-6 sm:p-7 text-center my-auto">
+      <!-- Lock Emblem -->
+      <div class="mx-auto mb-3 w-14 h-14 rounded-full flex items-center justify-center border border-gold/40 bg-gradient-to-br from-gold/20 to-rosegold/10 shadow-[0_0_30px_rgba(212,175,55,0.22)]">
+        <svg id="vault-lock-icon" class="w-6 h-6 text-champagne transition-transform duration-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+
+      <p class="text-[10px] uppercase tracking-[0.28em] text-rosegold/90 mb-1">Private Birthday Archive</p>
+      <h1 class="font-serif text-2xl sm:text-3xl text-shimmer font-semibold mb-3">MERAA BACHAAWW KA  Vault</h1>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-black/30 border border-gold/15 mb-4">
+        <button type="button" id="tab-puzzle" class="vault-tab active rounded-xl py-2 text-xs uppercase tracking-wider border border-transparent text-stone-300">
+          3×3 Heart Puzzle
+        </button>
+        <button type="button" id="tab-pin" class="vault-tab rounded-xl py-2 text-xs uppercase tracking-wider border border-transparent text-stone-300">
+          Passcode / Riddle
+        </button>
+      </div>
+
+      <!-- TAB 1: 3x3 HEART MEMORY SWAP PUZZLE -->
+      <div id="panel-puzzle" class="block">
+        <p class="text-xs text-stone-300/80 mb-3">
+          Tap two tiles to swap them and complete <span class="text-champagne font-medium">1–9</span> to reveal the hidden heart.
+        </p>
+
+        <div id="puzzle-grid" class="grid grid-cols-3 gap-2 max-w-[260px] mx-auto mb-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <div class="flex items-center justify-center gap-2 mb-2">
+          <button type="button" id="shuffle-puzzle-btn" class="px-3.5 py-1.5 rounded-full glass-soft border border-gold/30 text-[11px] uppercase tracking-wider text-champagne hover:bg-gold/15 transition-all">
+            Shuffle
+          </button>
+          <button type="button" id="solve-puzzle-btn" class="px-3.5 py-1.5 rounded-full glass-soft border border-rosegold/30 text-[11px] uppercase tracking-wider text-rosegold hover:bg-rosegold/15 transition-all">
+            Auto-Solve
+          </button>
+          <label class="cursor-pointer px-3.5 py-1.5 rounded-full glass-soft border border-gold/30 text-[11px] uppercase tracking-wider text-stone-300 hover:text-champagne transition-all">
+            Photo
+            <input id="puzzle-photo-upload" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <p id="puzzle-status" class="h-4 text-xs text-rosegold/90 tracking-wide"></p>
+      </div>
+
+      <!-- TAB 2: SECRET PASSCODE / RIDDLE LOCK -->
+      <div id="panel-pin" class="hidden">
+        <p id="vault-riddle-text" class="text-xs text-stone-300/85 mb-3 leading-relaxed italic">
+          "The day the stars celebrated you (DDMM)."
+        </p>
+
+        <!-- Glowing PIN Indicator Dots -->
+        <div id="pin-dots" class="flex items-center justify-center gap-4 mb-3">
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/60 bg-transparent transition-all duration-200"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/60 bg-transparent transition-all duration-200"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/60 bg-transparent transition-all duration-200"></span>
+          <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/60 bg-transparent transition-all duration-200"></span>
+        </div>
+
+        <!-- Status / Feedback Message -->
+        <p id="vault-status" class="h-4 text-xs text-rosegold/90 mb-2 tracking-wide"></p>
+
+        <!-- Tactile Numeric Keypad -->
+        <div class="grid grid-cols-3 gap-2.5 mb-3">
+          <button type="button" data-key="1" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">1</button>
+          <button type="button" data-key="2" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">2</button>
+          <button type="button" data-key="3" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">3</button>
+          <button type="button" data-key="4" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">4</button>
+          <button type="button" data-key="5" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">5</button>
+          <button type="button" data-key="6" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">6</button>
+          <button type="button" data-key="7" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">7</button>
+          <button type="button" data-key="8" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">8</button>
+          <button type="button" data-key="9" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">9</button>
+          <button type="button" id="hint-btn" class="key-btn py-2.5 rounded-2xl text-[11px] uppercase tracking-widest text-rosegold">Hint</button>
+          <button type="button" data-key="0" class="key-btn py-2.5 rounded-2xl text-base font-medium text-champagne">0</button>
+          <button type="button" id="clear-btn" class="key-btn py-2.5 rounded-2xl text-[11px] uppercase tracking-widest text-stone-300">Del</button>
+        </div>
+
+        <!-- Hint Box -->
+        <div id="hint-box" class="hidden text-xs text-champagne/90 bg-gold/10 border border-gold/25 rounded-xl p-2.5 mb-2 leading-relaxed">
+          Hint: <span id="hint-text">Try your birthday code <span class="font-semibold tracking-widest">2812</span>.</span>
+        </div>
+
+        <!-- Customize Riddle/Passcode Toggle -->
+        <button type="button" id="toggle-riddle-edit" class="text-[11px] text-stone-400 hover:text-champagne underline underline-offset-4 transition-colors">
+          Customize Riddle & Passcode
+        </button>
+        <div id="riddle-edit-box" class="hidden mt-3 text-left p-3 rounded-2xl bg-black/40 border border-gold/20 flex flex-col gap-2">
+          <input id="custom-riddle-input" type="text" placeholder="Custom riddle question" class="bg-white/5 border border-gold/25 rounded-lg px-2.5 py-1.5 text-xs text-champagne focus:outline-none focus:border-gold" />
+          <div class="flex gap-2">
+            <input id="custom-pin-input" type="text" maxlength="4" placeholder="4-digit PIN" class="w-28 bg-white/5 border border-gold/25 rounded-lg px-2.5 py-1.5 text-xs text-champagne focus:outline-none focus:border-gold" />
+            <button type="button" id="save-riddle-btn" class="flex-1 rounded-lg bg-gold/25 hover:bg-gold/40 border border-gold/40 text-xs text-champagne font-medium transition-colors">
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. MAIN 3-PAGE BIRTHDAY EXPERIENCE                        -->
+  <!-- ========================================================= -->
+  <div id="main-content" class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Top Floating Navigation Bar -->
+    <header class="sticky top-0 z-30 px-4 sm:px-8 py-4">
+      <nav class="max-w-6xl mx-auto glass-soft rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+        <button type="button" data-go-page="1" class="font-serif italic text-base sm:text-lg text-champagne tracking-wide whitespace-nowrap">
+          For MY WIFYYYY
+        </button>
+
+        <!-- 3-Page Stepper Pills -->
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button type="button" data-go-page="1" class="nav-pill px-3 py-1.5 rounded-full text-[11px] uppercase tracking-wider border border-transparent text-stone-300 hover:text-champagne transition-all">
+            1. Wishes
+          </button>
+          <button type="button" data-go-page="2" class="nav-pill px-3 py-1.5 rounded-full text-[11px] uppercase tracking-wider border border-transparent text-stone-300 hover:text-champagne transition-all">
+            2. Scrapbook
+          </button>
+          <button type="button" data-go-page="3" class="nav-pill px-3 py-1.5 rounded-full text-[11px] uppercase tracking-wider border border-transparent text-stone-300 hover:text-champagne transition-all">
+            3. Letters
+          </button>
+        </div>
+
+        <button id="relock-btn" class="text-[11px] uppercase tracking-widest text-rosegold hover:text-champagne border border-rosegold/35 hover:border-gold/60 rounded-full px-3 py-1.5 transition-all flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          <span class="hidden sm:inline">Lock Vault</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ======================================================= -->
+    <!-- PAGE 1: BIRTHDAY WISHES & INTERACTIVE CAKE              -->
+    <!-- ======================================================= -->
+    <main class="flex-1">
+      <div id="page-1" class="page-view active max-w-5xl mx-auto px-5 py-8 sm:py-12">
+        <div class="flex flex-col items-center text-center relative">
+          <!-- Ambient Bokeh Orbs -->
+          <div class="absolute w-72 h-72 rounded-full bg-gold/10 blur-[100px] top-0 left-1/4 float-soft pointer-events-none"></div>
+          <div class="absolute w-80 h-80 rounded-full bg-rosegold/10 blur-[110px] bottom-10 right-1/4 float-soft pointer-events-none" style="animation-delay: -2.5s;"></div>
+
+          <span class="inline-block text-[11px] uppercase tracking-[0.35em] text-rosegold border border-rosegold/30 bg-rosegold/10 rounded-full px-4 py-1.5 mb-5">
+            Chapter 01 • December 28
+          </span>
+
+          <h1 class="font-serif text-5xl sm:text-7xl font-semibold leading-[1.08] tracking-tight mb-5">
+            <span class="block text-stone-100/95 font-normal italic text-3xl sm:text-4xl mb-2">Happy Birthday,</span>
+            <span class="text-shimmer">MERRAA BACHAAAAWW</span>
+          </h1>
+
+          <div class="w-24 h-px bg-gradient-to-r from-transparent via-gold to-transparent my-3"></div>
+
+          <p class="max-w-2xl text-sm sm:text-base text-stone-300/90 font-light leading-relaxed mb-10">
+            Out of all the moments in this world, my favorite ones are the quiet laughs, the late-night talks, and every single second I get to share with you. Blow out the candles below to seal your wish, then turn to the next chapter.
+          </p>
+        </div>
+
+        <!-- Interactive Birthday Cake Card -->
+        <div class="glass rounded-[2rem] p-7 sm:p-12 text-center relative overflow-hidden max-w-3xl mx-auto">
+          <div class="absolute inset-0 bg-gradient-to-b from-gold/5 via-transparent to-rosegold/10 pointer-events-none"></div>
+
+          <p class="text-xs uppercase tracking-[0.3em] text-rosegold mb-1 relative">Make A Wish</p>
+          <h2 class="font-serif text-2xl sm:text-4xl text-champagne mb-2 relative">Blow Out The Candles</h2>
+          <p id="cake-instruction" class="text-stone-300/85 text-xs sm:text-sm mb-10 relative">
+            Close your eyes, make your sweetest birthday wish, and tap each glowing flame.
+          </p>
+
+          <!-- Minimal Luxury Cake Illustration -->
+          <div class="relative mx-auto w-64 sm:w-72 flex flex-col items-center select-none mb-6">
+            <div class="flex items-end justify-center gap-7 sm:gap-9 mb-[-4px] z-10">
+              <button type="button" class="candle-btn flex flex-col items-center group focus:outline-none" aria-label="Blow out candle 1">
+                <span class="flame mb-1"></span>
+                <span class="w-2.5 h-12 rounded-t-sm bg-gradient-to-b from-champagne via-rosegold to-gold shadow-inner"></span>
+              </button>
+              <button type="button" class="candle-btn flex flex-col items-center group focus:outline-none" aria-label="Blow out candle 2">
+                <span class="flame mb-1" style="animation-delay: -0.5s;"></span>
+                <span class="w-2.5 h-16 rounded-t-sm bg-gradient-to-b from-champagne via-rosegold to-gold shadow-inner"></span>
+              </button>
+              <button type="button" class="candle-btn flex flex-col items-center group focus:outline-none" aria-label="Blow out candle 3">
+                <span class="flame mb-1" style="animation-delay: -1s;"></span>
+                <span class="w-2.5 h-12 rounded-t-sm bg-gradient-to-b from-champagne via-rosegold to-gold shadow-inner"></span>
+              </button>
+            </div>
+
+            <div class="w-40 sm:w-44 h-14 rounded-t-2xl bg-gradient-to-r from-[#2c1f27] via-[#4a2f3a] to-[#2c1f27] border-t-4 border-champagne/80 border-x border-gold/30 shadow-lg relative overflow-hidden">
+              <div class="absolute inset-x-0 top-0 h-3 bg-gradient-to-r from-rosegold/70 via-champagne/80 to-rosegold/70 rounded-b-lg"></div>
+            </div>
+
+            <div class="w-56 sm:w-64 h-20 rounded-t-xl rounded-b-lg bg-gradient-to-r from-[#1e161c] via-[#38232d] to-[#1e161c] border-t-2 border-gold/50 border-x border-gold/30 shadow-2xl flex items-center justify-center">
+              <span class="font-hand text-2xl text-champagne/90 tracking-wide">Happy Birthday</span>
+            </div>
+
+            <div class="w-64 sm:w-72 h-3 rounded-full bg-gradient-to-r from-gold/30 via-champagne to-gold/30 shadow-[0_8px_25px_rgba(212,175,55,0.28)]"></div>
+          </div>
+
+          <!-- Hidden Wish Reveal -->
+          <div id="wish-reveal" class="hidden mt-5 p-5 rounded-2xl bg-gold/10 border border-gold/30 max-w-xl mx-auto">
+            <p class="font-serif italic text-xl sm:text-2xl text-champagne mb-2">Your wish is sealed in the stars ✨</p>
+            <p class="text-sm text-stone-200/90 leading-relaxed">
+              May this year bring you endless peace, laughter that makes your cheeks ache, dreams that unfold effortlessly, and a love that feels like home. Always yours.
+            </p>
+            <button id="relight-btn" class="mt-4 px-4 py-1.5 rounded-full border border-gold/40 text-xs uppercase tracking-widest text-champagne hover:bg-gold/15 transition-all">
+              Relight Candles
+            </button>
+          </div>
+        </div>
+
+        <!-- Chapter Navigation -->
+        <div class="flex justify-center mt-10">
+          <button type="button" data-go-page="2" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-gold to-rosegold text-obsidian font-semibold text-sm tracking-wide shadow-[0_10px_30px_rgba(212,175,55,0.28)] hover:scale-105 transition-transform">
+            Next Chapter: Scrapbook →
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- PAGE 2: POLAROID SCRAPBOOK & MEMORIES                   -->
+      <!-- ======================================================= -->
+      <div id="page-2" class="page-view max-w-6xl mx-auto px-5 py-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs uppercase tracking-[0.3em] text-rosegold mb-2">Chapter 02 • Curated Memories</p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-champagne">Our Polaroid Scrapbook</h2>
+            <p class="text-stone-400 text-sm mt-2 max-w-lg">
+              Click any Polaroid to reveal the hidden memory note behind it, edit captions, or upload your own photos directly into the frames.
+            </p>
+          </div>
+          <button id="add-memory-btn" class="self-start md:self-auto px-5 py-2.5 rounded-full glass-soft border border-gold/40 text-champagne hover:bg-gold/15 text-xs uppercase tracking-widest transition-all flex items-center gap-2">
+            <span class="text-lg leading-none">+</span> Add Memory
+          </button>
+        </div>
+
+        <!-- Scattered Polaroid Grid -->
+        <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 sm:gap-12 pt-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Chapter Navigation -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-16 pt-8 border-t border-gold/15">
+          <button type="button" data-go-page="1" class="px-6 py-3 rounded-full glass-soft border border-gold/30 text-champagne hover:border-gold/70 text-sm tracking-wide transition-all">
+            ← Page 1: Wishes
+          </button>
+          <button type="button" data-go-page="3" class="px-7 py-3 rounded-full bg-gradient-to-r from-gold to-rosegold text-obsidian font-semibold text-sm tracking-wide shadow-[0_10px_30px_rgba(212,175,55,0.28)] hover:scale-105 transition-transform">
+            Next Chapter: Letters →
+          </button>
+        </div>
+      </div>
+
+      <!-- ======================================================= -->
+      <!-- PAGE 3: SEALED VAULT LETTERS & FUTURE PROMISES          -->
+      <!-- ======================================================= -->
+      <div id="page-3" class="page-view max-w-6xl mx-auto px-5 py-10">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-[0.3em] text-rosegold mb-2">Chapter 03 • Sealed With Love</p>
+          <h2 class="font-serif text-3xl sm:text-5xl text-champagne mb-3">Secret Vault Letters</h2>
+          <p class="text-stone-400 text-sm">Tap any wax seal to break it open and read the letter tucked inside.</p>
+        </div>
+
+        <div id="envelopes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Customize & Replay Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-12">
+          <button type="button" id="customize-letters-btn" class="px-5 py-2.5 rounded-full glass-soft border border-gold/35 text-champagne hover:bg-gold/15 text-xs uppercase tracking-widest transition-all">
+            Customize Letters
+          </button>
+          <button type="button" id="relock-btn-p3" class="px-5 py-2.5 rounded-full glass-soft border border-rosegold/35 text-rosegold hover:bg-rosegold/15 text-xs uppercase tracking-widest transition-all">
+            Lock Vault Again
+          </button>
+        </div>
+
+        <!-- Chapter Navigation -->
+        <div class="flex items-center justify-center pt-8 border-t border-gold/15">
+          <button type="button" data-go-page="2" class="px-6 py-3 rounded-full glass-soft border border-gold/30 text-champagne hover:border-gold/70 text-sm tracking-wide transition-all">
+            ← Back to Scrapbook
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center pb-24 pt-10 px-4 text-xs text-stone-500 tracking-widest uppercase">
+      Crafted with endless love for MY JANNNUU • December 28
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3. FLOATING MUSIC PLAYER PILL (WITH VOLUME)               -->
+  <!-- ========================================================= -->
+  <div id="music-player" class="fixed bottom-5 right-5 z-40 glass rounded-full px-4 py-2.5 flex items-center gap-3 shadow-2xl">
+    <button id="music-toggle" class="w-9 h-9 rounded-full bg-gradient-to-br from-gold to-rosegold text-obsidian flex items-center justify-center hover:scale-105 transition-transform" aria-label="Play or pause music">
+      <!-- Play Icon -->
+      <svg id="play-icon" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      <!-- Pause Icon -->
+      <svg id="pause-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+      </svg>
+    </button>
+
+    <div class="hidden sm:flex flex-col leading-tight pr-1">
+      <span id="track-title" class="text-xs font-medium text-champagne">Music Box Melody</span>
+      <span class="text-[10px] text-stone-400">Ambient Birthday Waltz</span>
+    </div>
+
+    <!-- Soft Visual Equalizer -->
+    <div id="eq-bars" class="flex items-end gap-[3px] h-5 w-5 justify-center">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+
+    <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" title="Volume" class="hidden md:block w-16 accent-[#d4af37] cursor-pointer" />
+
+    <!-- Optional Audio File Upload -->
+    <label class="cursor-pointer text-[10px] uppercase tracking-wider text-rosegold hover:text-champagne border-l border-gold/20 pl-3 transition-colors" title="Upload your own MP3">
+      MP3
+      <input id="audio-upload" type="file" accept="audio/*" class="hidden" />
+    </label>
+    <audio id="custom-audio" loop></audio>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 4. POLAROID LIGHTBOX MODAL (View, Edit Caption, Upload)   -->
+  <!-- ========================================================= -->
+  <div id="memory-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="glass relative w-full max-w-2xl rounded-3xl p-5 sm:p-8 max-h-[92vh] overflow-y-auto">
+      <button id="close-memory-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full glass-soft flex items-center justify-center text-stone-300 hover:text-champagne">✕</button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <!-- Photo Preview -->
+        <div class="bg-[#f6f1e9] p-3 pb-10 rounded shadow-2xl">
+          <div id="modal-photo-frame" class="w-full aspect-square rounded-sm overflow-hidden flex items-center justify-center relative"></div>
+          <p id="modal-caption-preview" class="font-hand text-2xl text-center text-[#2b2420] mt-3 leading-none"></p>
+        </div>
+
+        <!-- Memory Details & Editor -->
+        <div class="flex flex-col gap-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-rosegold mb-1">Hidden Memory Note</p>
+            <h3 id="modal-title" class="font-serif text-2xl text-champagne"></h3>
+          </div>
+
+          <p id="modal-note" class="text-sm text-stone-200/90 leading-relaxed whitespace-pre-line"></p>
+
+          <div class="pt-3 border-t border-gold/20 flex flex-col gap-3">
+            <label class="text-xs text-stone-300 flex flex-col gap-1">
+              Edit Caption
+              <input id="edit-caption-input" type="text" class="bg-white/5 border border-gold/25 rounded-xl px-3 py-2 text-sm text-champagne focus:outline-none focus:border-gold" />
+            </label>
+
+            <label class="cursor-pointer w-full text-center py-2.5 px-4 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/35 text-xs uppercase tracking-widest text-champagne transition-all">
+              Upload Photo Into Frame
+              <input id="modal-photo-upload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 5. SEALED LETTER MODAL                                    -->
+  <!-- ========================================================= -->
+  <div id="letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="glass relative w-full max-w-lg rounded-3xl p-7 sm:p-10 max-h-[88vh] overflow-y-auto">
+      <button id="close-letter-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full glass-soft flex items-center justify-center text-stone-300 hover:text-champagne">✕</button>
+
+      <div class="w-12 h-12 rounded-full wax-seal flex items-center justify-center text-champagne font-serif italic text-lg mb-5">S</div>
+      <p id="letter-tag" class="text-[11px] uppercase tracking-[0.28em] text-rosegold mb-1"></p>
+      <h3 id="letter-title" class="font-serif text-3xl text-champagne mb-5"></h3>
+      <div class="w-16 h-px bg-gold/50 mb-5"></div>
+      <p id="letter-body" class="text-sm sm:text-base text-stone-200/90 font-light leading-relaxed whitespace-pre-line mb-6"></p>
+      <p class="font-hand text-3xl text-rosegold text-right">— Forever Yours</p>
+    </div>
+  </div>
+
+  <!-- CUSTOMIZE LETTERS MODAL -->
+  <div id="customize-letters-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="glass relative w-full max-w-lg rounded-3xl p-6 sm:p-8 max-h-[88vh] overflow-y-auto">
+      <button id="close-customize-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full glass-soft flex items-center justify-center text-stone-300 hover:text-champagne">✕</button>
+      <h3 class="font-serif text-2xl text-champagne mb-1">Personalize Vault Letters</h3>
+      <p class="text-xs text-stone-400 mb-4">Edit any sealed letter message before locking the vault.</p>
+      <select id="select-letter-edit" class="w-full bg-white/5 border border-gold/25 rounded-xl px-3 py-2 text-sm text-champagne mb-3 focus:outline-none focus:border-gold"></select>
+      <textarea id="edit-letter-body" rows="5" class="w-full bg-white/5 border border-gold/25 rounded-xl px-3 py-2.5 text-sm text-champagne mb-4 focus:outline-none focus:border-gold"></textarea>
+      <button id="save-letter-edit-btn" class="w-full py-2.5 rounded-full bg-gradient-to-r from-gold to-rosegold text-obsidian font-semibold text-sm tracking-wide hover:scale-[1.02] transition-transform">
+        Save Letter Message
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 6. ADD NEW MEMORY MODAL                                   -->
+  <!-- ========================================================= -->
+  <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="glass relative w-full max-w-md rounded-3xl p-6 sm:p-8">
+      <button id="close-add-modal" class="absolute top-4 right-4 w-9 h-9 rounded-full glass-soft flex items-center justify-center text-stone-300 hover:text-champagne">✕</button>
+
+      <h3 class="font-serif text-2xl text-champagne mb-1">Add a New Memory</h3>
+      <p class="text-xs text-stone-400 mb-5">Create a new Polaroid card on your scrapbook board.</p>
+
+      <form id="add-memory-form" class="flex flex-col gap-4">
+        <input id="new-caption" type="text" required placeholder="Short caption (e.g., Sunset walk)" class="bg-white/5 border border-gold/25 rounded-xl px-4 py-2.5 text-sm text-champagne placeholder:text-stone-500 focus:outline-none focus:border-gold" />
+        <textarea id="new-note" rows="3" required placeholder="Write the hidden memory note..." class="bg-white/5 border border-gold/25 rounded-xl px-4 py-2.5 text-sm text-champagne placeholder:text-stone-500 focus:outline-none focus:border-gold"></textarea>
+        <label class="cursor-pointer py-2.5 px-4 rounded-xl bg-white/5 border border-dashed border-gold/40 text-xs text-center text-stone-300 hover:text-champagne transition-colors">
+          <span id="new-photo-label">Optional: Choose a photo</span>
+          <input id="new-photo-input" type="file" accept="image/*" class="hidden" />
+        </label>
+        <button type="submit" class="mt-2 py-3 rounded-full bg-gradient-to-r from-gold to-rosegold text-obsidian font-semibold text-sm tracking-wide hover:scale-[1.02] transition-transform">
+          Pin to Scrapbook
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: VAULT, SCRAPBOOK, LETTERS, AUDIO & EFFECTS    -->
+  <!-- ========================================================= -->
+  <script>
+    /* -----------------------------------------------------------
+       3. INTERACTIVE SECRET VAULT LOCK (3x3 PUZZLE + PASSCODE)
+    ----------------------------------------------------------- */
+    let secretPin = '2812';
+    let enteredPin = '';
+
+    const vaultScreen = document.getElementById('vault-screen');
+    const vaultCard = document.getElementById('vault-card');
+    const vaultStatus = document.getElementById('vault-status');
+    const pinDots = document.querySelectorAll('.pin-dot');
+    const hintBox = document.getElementById('hint-box');
+
+    // Vault Mode Tabs
+    const tabPuzzle = document.getElementById('tab-puzzle');
+    const tabPin = document.getElementById('tab-pin');
+    const panelPuzzle = document.getElementById('panel-puzzle');
+    const panelPin = document.getElementById('panel-pin');
+
+    tabPuzzle.addEventListener('click', () => {
+      tabPuzzle.classList.add('active');
+      tabPin.classList.remove('active');
+      panelPuzzle.classList.remove('hidden');
+      panelPin.classList.add('hidden');
+    });
+
+    tabPin.addEventListener('click', () => {
+      tabPin.classList.add('active');
+      tabPuzzle.classList.remove('active');
+      panelPin.classList.remove('hidden');
+      panelPuzzle.classList.add('hidden');
+    });
+
+    function unlockVault(message) {
+      if (message) {
+        vaultStatus.textContent = message;
+        document.getElementById('puzzle-status').textContent = message;
+      }
+      setTimeout(() => {
+        vaultScreen.classList.add('vault-unlocked');
+        launchConfetti(150);
+        goToPage(1);
+      }, 450);
+    }
+
+    // ---- 3x3 Heart Swap Puzzle Logic ----
+    const puzzleGrid = document.getElementById('puzzle-grid');
+    const puzzleStatus = document.getElementById('puzzle-status');
+    let puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+    let selectedTileIdx = null;
+    let puzzlePhotoUrl = null;
+
+    const heartLabels = ['S', 'U', 'H', 'A', '♥', 'N', 'A', '•', '★'];
+
+    function shufflePuzzleArray() {
+      puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      for (let i = puzzleOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [puzzleOrder[i], puzzleOrder[j]] = [puzzleOrder[j], puzzleOrder[i]];
+      }
+      // Guarantee it starts unsolved
+      if (puzzleOrder.every((v, i) => v === i)) {
+        [puzzleOrder[0], puzzleOrder[1]] = [puzzleOrder[1], puzzleOrder[0]];
+      }
+      selectedTileIdx = null;
+      puzzleStatus.textContent = '';
+      renderPuzzle();
+    }
+
+    function renderPuzzle() {
+      puzzleGrid.innerHTML = '';
+      puzzleOrder.forEach((tileVal, posIdx) => {
+        const row = Math.floor(tileVal / 3);
+        const col = tileVal % 3;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `puzzle-tile aspect-square rounded-xl border border-gold/35 flex flex-col items-center justify-center relative overflow-hidden ${selectedTileIdx === posIdx ? 'selected' : ''}`;
+
+        if (puzzlePhotoUrl) {
+          btn.style.backgroundImage = `url(${puzzlePhotoUrl})`;
+          btn.style.backgroundSize = '300% 300%';
+          btn.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+          btn.innerHTML = `<span class="absolute bottom-1 right-1.5 text-[10px] font-semibold bg-black/55 text-champagne px-1.5 rounded">${tileVal + 1}</span>`;
+        } else {
+          const isHeart = tileVal === 4;
+          btn.style.background = isHeart
+            ? 'radial-gradient(circle, #7a1f32 0%, #3a0f1c 100%)'
+            : 'linear-gradient(135deg, rgba(40,32,48,0.95), rgba(24,20,30,0.95))';
+          btn.innerHTML = `
+            <span class="font-serif text-xl sm:text-2xl ${isHeart ? 'text-rosegold' : 'text-champagne'}">${heartLabels[tileVal]}</span>
+            <span class="text-[9px] text-gold/70 mt-0.5">${tileVal + 1}</span>
+          `;
+        }
+
+        btn.addEventListener('click', () => handleTileClick(posIdx));
+        puzzleGrid.appendChild(btn);
+      });
+    }
+
+    function handleTileClick(posIdx) {
+      if (selectedTileIdx === null) {
+        selectedTileIdx = posIdx;
+        renderPuzzle();
+        return;
+      }
+      if (selectedTileIdx === posIdx) {
+        selectedTileIdx = null;
+        renderPuzzle();
+        return;
+      }
+      [puzzleOrder[selectedTileIdx], puzzleOrder[posIdx]] = [puzzleOrder[posIdx], puzzleOrder[selectedTileIdx]];
+      selectedTileIdx = null;
+      renderPuzzle();
+
+      if (puzzleOrder.every((v, i) => v === i)) {
+        unlockVault('Puzzle Solved • Unlocking Vault!');
+      }
+    }
+
+    document.getElementById('shuffle-puzzle-btn').addEventListener('click', shufflePuzzleArray);
+    document.getElementById('solve-puzzle-btn').addEventListener('click', () => {
+      puzzleOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+      selectedTileIdx = null;
+      renderPuzzle();
+      unlockVault('Heart Restored • Welcome, Suhana!');
+    });
+    document.getElementById('puzzle-photo-upload').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        puzzlePhotoUrl = ev.target.result;
+        renderPuzzle();
+      };
+      reader.readAsDataURL(file);
+    });
+    shufflePuzzleArray();
+
+    // ---- Passcode / Riddle Logic ----
+    function updatePinDots() {
+      pinDots.forEach((dot, idx) => {
+        if (idx < enteredPin.length) {
+          dot.classList.add('bg-gold', 'shadow-[0_0_12px_rgba(212,175,55,0.9)]', 'scale-110');
+        } else {
+          dot.classList.remove('bg-gold', 'shadow-[0_0_12px_rgba(212,175,55,0.9)]', 'scale-110');
+        }
+      });
+    }
+
+    function handleDigit(digit) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += digit;
+      vaultStatus.textContent = '';
+      updatePinDots();
+
+      if (enteredPin.length === 4) {
+        if (enteredPin === secretPin) {
+          vaultStatus.classList.replace('text-rosegold/90', 'text-champagne');
+          unlockVault('Access Granted • Welcome, Suhana');
+        } else {
+          vaultStatus.textContent = 'Incorrect passcode — try again';
+          vaultCard.classList.add('shake');
+          setTimeout(() => {
+            vaultCard.classList.remove('shake');
+            enteredPin = '';
+            updatePinDots();
+          }, 520);
+        }
+      }
+    }
+
+    document.querySelectorAll('[data-key]').forEach(btn => {
+      btn.addEventListener('click', () => handleDigit(btn.dataset.key));
+    });
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+      enteredPin = enteredPin.slice(0, -1);
+      updatePinDots();
+    });
+
+    document.getElementById('hint-btn').addEventListener('click', () => {
+      hintBox.classList.toggle('hidden');
+    });
+
+    document.getElementById('toggle-riddle-edit').addEventListener('click', () => {
+      document.getElementById('riddle-edit-box').classList.toggle('hidden');
+    });
+
+    document.getElementById('save-riddle-btn').addEventListener('click', () => {
+      const newRiddle = document.getElementById('custom-riddle-input').value.trim();
+      const newPin = document.getElementById('custom-pin-input').value.trim();
+      if (newRiddle) {
+        document.getElementById('vault-riddle-text').textContent = `"${newRiddle}"`;
+      }
+      if (/^\d{4}$/.test(newPin)) {
+        secretPin = newPin;
+        document.getElementById('hint-text').textContent = `Custom passcode saved (${newPin}).`;
+      }
+      vaultStatus.textContent = 'Riddle settings updated!';
+      document.getElementById('riddle-edit-box').classList.add('hidden');
+    });
+
+    function lockVaultAgain() {
+      enteredPin = '';
+      updatePinDots();
+      vaultStatus.textContent = '';
+      puzzleStatus.textContent = '';
+      vaultScreen.classList.remove('vault-unlocked');
+    }
+
+    document.getElementById('relock-btn').addEventListener('click', lockVaultAgain);
+    document.getElementById('relock-btn-p3').addEventListener('click', lockVaultAgain);
+
+    // Keyboard support for Vault PIN
+    window.addEventListener('keydown', e => {
+      if (vaultScreen.classList.contains('vault-unlocked')) return;
+      if (panelPin.classList.contains('hidden')) return;
+      if (/^[0-9]$/.test(e.key)) handleDigit(e.key);
+      if (e.key === 'Backspace') {
+        enteredPin = enteredPin.slice(0, -1);
+        updatePinDots();
+      }
+    });
+
+    /* -----------------------------------------------------------
+       3B. 3-PAGE NAVIGATION CONTROLLER
+    ----------------------------------------------------------- */
+    const pages = {
+      1: document.getElementById('page-1'),
+      2: document.getElementById('page-2'),
+      3: document.getElementById('page-3'),
+    };
+    const navPills = document.querySelectorAll('.nav-pill');
+
+    function goToPage(pageNum) {
+      Object.values(pages).forEach(p => p.classList.remove('active'));
+      if (pages[pageNum]) pages[pageNum].classList.add('active');
+
+      navPills.forEach(pill => {
+        const isCurrent = Number(pill.dataset.goPage) === Number(pageNum);
+        pill.classList.toggle('bg-gold/20', isCurrent);
+        pill.classList.toggle('border-gold/50', isCurrent);
+        pill.classList.toggle('text-champagne', isCurrent);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-go-page]').forEach(btn => {
+      btn.addEventListener('click', () => goToPage(Number(btn.dataset.goPage)));
+    });
+    goToPage(1);
+
+    /* -----------------------------------------------------------
+       4. POLAROID SCRAPBOOK DATA & INTERACTIONS
+    ----------------------------------------------------------- */
+    const memories = [
+      {
+        id: 1,
+        caption: 'The moment I knew',
+        tilt: '-3deg',
+        gradient: 'linear-gradient(135deg, #2b1824 0%, #7a2f46 55%, #d4af37 100%)',
+        symbol: '✦',
+        note: 'It wasn’t a grand movie scene—just a quiet moment where you smiled without realizing it, and my heart knew it had found its favorite place.',
+        photo:"pic/baby 6.jpeg",
+      },
+      {
+        id: 2,
+        caption: 'Our favorite laugh',
+        tilt: '2.5deg',
+        gradient: 'linear-gradient(135deg, #1b1e2e 0%, #4b3957 50%, #e8a598 100%)',
+        symbol: '∞',
+        note: 'The kind of laugh that makes time slow down, wipes away every bad day, and leaves us grinning long after the joke is over.',
+        photo:"pic/baby 4.jpeg",
+      },
+      {
+        id: 3,
+        caption: 'Miles apart, still closest',
+        tilt: '-2deg',
+        gradient: 'linear-gradient(135deg, #12151f 0%, #2c354f 55%, #d4af37 100%)',
+        symbol: '☾',
+        note: 'No distance ever felt big enough to dim what we share. You are in every good morning thought and every late-night wish.',
+        photo:"pic/baby 1.jpeg",
+      },
+      {
+        id: 4,
+        caption: 'fev. One',
+        tilt: '3deg',
+        gradient: 'linear-gradient(135deg, #3b1d1c 0%, #9b4b43 55%, #f3e5ab 100%)',
+        symbol: '☼',
+        note: 'Every sunset feels softer when I imagine watching it beside you, talking about everything and nothing at all.',
+        photo:"pic/baby 3.jpeg",
+      },
+      {
+        id: 5,
+        caption: 'My safe harbor',
+        tilt: '-2.8deg',
+        gradient: 'linear-gradient(135deg, #1c1926 0%, #57364e 55%, #c9a26b 100%)',
+        symbol: '♥',
+        note: 'Thank you for being my calm in the chaos, my biggest cheerleader, and the warmest soul I have ever known.',
+        photo:"pic/baby 2.jpeg",
+      },
+      {
+        id: 6,
+        caption: 'To a thousand more',
+        tilt: '2deg',
+        gradient: 'linear-gradient(135deg, #241914 0%, #6d4732 55%, #e8a598 100%)',
+        symbol: '✧',
+        note: 'This scrapbook is only the beginning. I cannot wait to fill a lifetime of pages with our adventures together.',
+        photo:"pic/baby 5.jpeg",
+      },
+    ];
+
+    const polaroidGrid = document.getElementById('polaroid-grid');
+    let activeMemoryId = null;
+
+    function renderPolaroids() {
+      polaroidGrid.innerHTML = '';
+      memories.forEach(mem => {
+        const card = document.createElement('div');
+        card.className = 'polaroid';
+        card.style.transform = `rotate(${mem.tilt})`;
+        card.addEventListener('click', () => openMemoryModal(mem.id));
+
+        const innerPhoto = mem.photo
+          ? `<img src="${mem.photo}" alt="${mem.caption}" class="w-full h-full object-cover" />`
+          : `<div class="w-full h-full flex flex-col items-center justify-center text-champagne/90" style="background: ${mem.gradient};">
+               <span class="text-5xl mb-2 drop-shadow-lg">${mem.symbol}</span>
+               <span class="text-[10px] uppercase tracking-[0.28em] opacity-80">Tap to open</span>
+             </div>`;
+
+        card.innerHTML = `
+          <div class="tape"></div>
+          <div class="w-full aspect-square overflow-hidden rounded-[2px] bg-stone-900">
+            ${innerPhoto}
+          </div>
+          <p class="font-hand text-2xl sm:text-[26px] text-center text-[#2c2420] mt-3 leading-none">${mem.caption}</p>
+        `;
+        polaroidGrid.appendChild(card);
+      });
+    }
+
+    const memoryModal = document.getElementById('memory-modal');
+    const modalPhotoFrame = document.getElementById('modal-photo-frame');
+    const modalCaptionPreview = document.getElementById('modal-caption-preview');
+    const modalTitle = document.getElementById('modal-title');
+    const modalNote = document.getElementById('modal-note');
+    const editCaptionInput = document.getElementById('edit-caption-input');
+
+    function openMemoryModal(id) {
+      const mem = memories.find(m => m.id === id);
+      if (!mem) return;
+      activeMemoryId = id;
+
+      modalPhotoFrame.innerHTML = mem.photo
+        ? `<img src="${mem.photo}" alt="${mem.caption}" class="w-full h-full object-cover" />`
+        : `<div class="w-full h-full flex items-center justify-center text-champagne text-6xl" style="background: ${mem.gradient};">${mem.symbol}</div>`;
+      modalCaptionPreview.textContent = mem.caption;
+      modalTitle.textContent = mem.caption;
+      modalNote.textContent = mem.note;
+      editCaptionInput.value = mem.caption;
+
+      memoryModal.classList.remove('hidden');
+      memoryModal.classList.add('flex');
+    }
+
+    document.getElementById('close-memory-modal').addEventListener('click', () => {
+      memoryModal.classList.add('hidden');
+      memoryModal.classList.remove('flex');
+    });
+
+    editCaptionInput.addEventListener('input', e => {
+      const mem = memories.find(m => m.id === activeMemoryId);
+      if (!mem) return;
+      mem.caption = e.target.value;
+      modalCaptionPreview.textContent = mem.caption;
+      modalTitle.textContent = mem.caption;
+      renderPolaroids();
+    });
+
+    document.getElementById('modal-photo-upload').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const mem = memories.find(m => m.id === activeMemoryId);
+        if (!mem) return;
+        mem.photo = ev.target.result;
+        openMemoryModal(mem.id);
+        renderPolaroids();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Add New Memory Modal
+    const addModal = document.getElementById('add-modal');
+    let pendingNewPhoto = null;
+
+    document.getElementById('add-memory-btn').addEventListener('click', () => {
+      addModal.classList.remove('hidden');
+      addModal.classList.add('flex');
+    });
+    document.getElementById('close-add-modal').addEventListener('click', () => {
+      addModal.classList.add('hidden');
+      addModal.classList.remove('flex');
+    });
+    document.getElementById('new-photo-input').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('new-photo-label').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = ev => { pendingNewPhoto = ev.target.result; };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('add-memory-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const caption = document.getElementById('new-caption').value.trim();
+      const note = document.getElementById('new-note').value.trim();
+      if (!caption || !note) return;
+
+      memories.push({
+        id: Date.now(),
+        caption,
+        note,
+        tilt: `${(Math.random() * 6 - 3).toFixed(1)}deg`,
+        gradient: 'linear-gradient(135deg, #2a1829 0%, #6e3547 55%, #d4af37 100%)',
+        symbol: '★',
+        photo: pendingNewPhoto,
+      });
+
+      pendingNewPhoto = null;
+      e.target.reset();
+      document.getElementById('new-photo-label').textContent = 'Optional: Choose a photo';
+      addModal.classList.add('hidden');
+      addModal.classList.remove('flex');
+      renderPolaroids();
+      launchConfetti(60);
+    });
+
+    renderPolaroids();
+
+    /* -----------------------------------------------------------
+       5. SEALED LOVE LETTER ENVELOPES
+    ----------------------------------------------------------- */
+    const letters = [
+      {
+        tag: 'Envelope I',
+        title: 'Open When You Miss Me',
+        body: 'Close your eyes for three seconds and take a slow breath. Even when I am not right beside you, my heart is sitting quietly next to yours.\n\nRe-read our favorite texts, look at your favorite photo here, and remember: distance is only temporary, and we are always looking at the same moon.',
+      },
+      {
+        tag: 'Envelope II',
+        title: 'Why I Love You',
+        body: 'I love the softness of your heart, the way your eyes light up when you talk about things you care about, and the effortless grace you carry into every room.\n\nI love you for who you are when nobody is watching, and for how you make me want to be a better person every single day.',
+      },
+      {
+        tag: 'Envelope III',
+        title: 'A Promise For This Year',
+        body: 'This year, I promise to listen more closely, to celebrate your smallest wins like they are fireworks, and to hold your hand through every uncertain day.\n\nWhenever the world feels heavy, you never have to carry it alone.',
+      },
+      {
+        tag: 'Envelope IV',
+        title: 'My Birthday Wish For You',
+        body: 'My wish for you is simple: that you see yourself the way I see you—brilliant, worthy, deeply loved, and wonderfully enough.\n\nHappy Birthday, Suhana. Thank you for being my favorite chapter.',
+      },
+    ];
+
+    const envelopesGrid = document.getElementById('envelopes-grid');
+    const letterModal = document.getElementById('letter-modal');
+
+    function renderEnvelopes() {
+      envelopesGrid.innerHTML = '';
+      letters.forEach(letter => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'envelope-card p-6 text-left flex flex-col items-start justify-between min-h-[210px] w-full';
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between">
+            <span class="text-[10px] uppercase tracking-[0.28em] text-rosegold">${letter.tag}</span>
+            <span class="w-10 h-10 rounded-full wax-seal flex items-center justify-center font-serif italic text-champagne text-sm">S</span>
+          </div>
+          <div class="mt-6">
+            <h3 class="font-serif text-xl text-champagne leading-snug mb-2">${letter.title}</h3>
+            <p class="text-xs text-stone-400">Tap wax seal to unseal →</p>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          document.getElementById('letter-tag').textContent = letter.tag;
+          document.getElementById('letter-title').textContent = letter.title;
+          document.getElementById('letter-body').textContent = letter.body;
+          letterModal.classList.remove('hidden');
+          letterModal.classList.add('flex');
+        });
+        envelopesGrid.appendChild(card);
+      });
+    }
+    renderEnvelopes();
+
+    document.getElementById('close-letter-modal').addEventListener('click', () => {
+      letterModal.classList.add('hidden');
+      letterModal.classList.remove('flex');
+    });
+
+    // Customize Letters Modal
+    const customizeModal = document.getElementById('customize-letters-modal');
+    const selectLetterEdit = document.getElementById('select-letter-edit');
+    const editLetterBody = document.getElementById('edit-letter-body');
+
+    document.getElementById('customize-letters-btn').addEventListener('click', () => {
+      selectLetterEdit.innerHTML = letters.map((l, i) => `<option value="${i}" class="bg-obsidian">${l.title}</option>`).join('');
+      editLetterBody.value = letters[0].body;
+      customizeModal.classList.remove('hidden');
+      customizeModal.classList.add('flex');
+    });
+    selectLetterEdit.addEventListener('change', () => {
+      editLetterBody.value = letters[Number(selectLetterEdit.value)].body;
+    });
+    document.getElementById('save-letter-edit-btn').addEventListener('click', () => {
+      letters[Number(selectLetterEdit.value)].body = editLetterBody.value;
+      renderEnvelopes();
+      customizeModal.classList.add('hidden');
+      customizeModal.classList.remove('flex');
+    });
+    document.getElementById('close-customize-modal').addEventListener('click', () => {
+      customizeModal.classList.add('hidden');
+      customizeModal.classList.remove('flex');
+    });
+
+    /* -----------------------------------------------------------
+       6. INTERACTIVE BIRTHDAY CAKE & CANDLES
+    ----------------------------------------------------------- */
+    const candleBtns = document.querySelectorAll('.candle-btn');
+    const wishReveal = document.getElementById('wish-reveal');
+    const cakeInstruction = document.getElementById('cake-instruction');
+
+    function checkAllCandlesOut() {
+      const remaining = document.querySelectorAll('.flame:not(.out)').length;
+      if (remaining === 0) {
+        cakeInstruction.textContent = 'All candles blown out! Happy Birthday, Suhana!';
+        wishReveal.classList.remove('hidden');
+        launchConfetti(160);
+      }
+    }
+
+    candleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const flame = btn.querySelector('.flame');
+        if (!flame.classList.contains('out')) {
+          flame.classList.add('out');
+          checkAllCandlesOut();
+        }
+      });
+    });
+
+    document.getElementById('relight-btn').addEventListener('click', () => {
+      document.querySelectorAll('.flame').forEach(f => f.classList.remove('out'));
+      wishReveal.classList.add('hidden');
+      cakeInstruction.textContent = 'Close your eyes, make your sweetest birthday wish, and tap each glowing flame.';
+    });
+
+    /* -----------------------------------------------------------
+       7. MUSIC BOX SYNTHESIZER (WEB AUDIO API) + MP3 UPLOAD
+    ----------------------------------------------------------- */
+    const musicToggle = document.getElementById('music-toggle');
+    const playIcon = document.getElementById('play-icon');
+    const pauseIcon = document.getElementById('pause-icon');
+    const eqBars = document.getElementById('eq-bars');
+    const customAudio = document.getElementById('custom-audio');
+    const audioUpload = document.getElementById('audio-upload');
+    const trackTitle = document.getElementById('track-title');
+    const volumeSlider = document.getElementById('volume-slider');
+
+    let isPlaying = false;
+    let usingCustomAudio = false;
+    let audioCtx = null;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    volumeSlider.addEventListener('input', () => {
+      customAudio.volume = Number(volumeSlider.value);
+    });
+
+    // Gentle Happy Birthday music-box melody frequencies (Hz)
+    const melody = [
+      { f: 392.0, d: 0.45 }, { f: 392.0, d: 0.25 }, { f: 440.0, d: 0.65 }, { f: 392.0, d: 0.65 }, { f: 523.25, d: 0.65 }, { f: 493.88, d: 1.1 },
+      { f: 392.0, d: 0.45 }, { f: 392.0, d: 0.25 }, { f: 440.0, d: 0.65 }, { f: 392.0, d: 0.65 }, { f: 587.33, d: 0.65 }, { f: 523.25, d: 1.1 },
+      { f: 392.0, d: 0.45 }, { f: 392.0, d: 0.25 }, { f: 783.99, d: 0.65 }, { f: 659.25, d: 0.65 }, { f: 523.25, d: 0.65 }, { f: 493.88, d: 0.65 }, { f: 440.0, d: 0.9 },
+      { f: 698.46, d: 0.45 }, { f: 698.46, d: 0.25 }, { f: 659.25, d: 0.65 }, { f: 523.25, d: 0.65 }, { f: 587.33, d: 0.65 }, { f: 523.25, d: 1.3 },
+    ];
+
+    function playNextNote() {
+      if (!isPlaying || usingCustomAudio) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const note = melody[noteIndex % melody.length];
+      noteIndex++;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(note.f, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.09 * Number(volumeSlider.value || 0.7), audioCtx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + note.d + 0.5);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + note.d + 0.55);
+
+      melodyTimer = setTimeout(playNextNote, note.d * 1000);
+    }
+
+    function updateMusicUI() {
+      playIcon.classList.toggle('hidden', isPlaying);
+      pauseIcon.classList.toggle('hidden', !isPlaying);
+      eqBars.classList.toggle('playing', isPlaying);
+    }
+
+    musicToggle.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      updateMusicUI();
+
+      if (usingCustomAudio) {
+        if (isPlaying) customAudio.play();
+        else customAudio.pause();
+      } else {
+        if (isPlaying) {
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          playNextNote();
+        } else {
+          clearTimeout(melodyTimer);
+        }
+      }
+
+    });
+
+    audioUpload.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      clearTimeout(melodyTimer);
+      usingCustomAudio = true;
+      customAudio.src =URL.createObjectURL(file);
+      trackTitle.textContent = file.name.replace(/\.[^/.]+$/, '').slice(0, 20);
+      isPlaying = true;
+      customAudio.play();
+      updateMusicUI();
+    });
+  </script>
+</body>
+</html>
